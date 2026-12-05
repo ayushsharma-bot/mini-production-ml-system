@@ -1,0 +1,45 @@
+{
+  "source_url": "https://raw.githubusercontent.com/nsethi31/Kaggle-Data-Credit-Card-Fraud-Detection/master/creditcard.csv",
+  "source_sha256": "33a178be65174943a07d1736acf5898f6c8e1fa80950dbbe598c17eda968ec59",
+  "cleaning": {
+    "rows_before": 284807,
+    "exact_duplicates_removed": 1081,
+    "fraud_rows_among_removed": 19
+  },
+  "policy": "temporal cutoffs at 60%/80% of rows ordered by Time",
+  "cutoffs": {
+    "t1_seconds": 120393.0,
+    "t2_seconds": 145234.0,
+    "t1_hours": 33.44,
+    "t2_hours": 40.34
+  },
+  "splits": [
+    {
+      "split": "train",
+      "rows": 170235,
+      "frauds": 342,
+      "fraud_rate_pct": 0.2009,
+      "time_start_h": 0.0,
+      "time_end_h": 33.44,
+      "fraud_amount_eur": 38632.63
+    },
+    {
+      "split": "val",
+      "rows": 56745,
+      "frauds": 57,
+      "fraud_rate_pct": 0.1004,
+      "time_start_h": 33.44,
+      "time_end_h": 40.34,
+      "fraud_amount_eur": 12231.09
+    },
+    {
+      "split": "test",
+      "rows": 56746,
+      "frauds": 74,
+      "fraud_rate_pct": 0.1304,
+      "time_start_h": 40.34,
+      "time_end_h": 48.0,
+      "fraud_amount_eur": 7727.67
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+2026-12-02 20:18:31,442 INFO train: heuristic rule: flag if V17 < -2.147 (train PR-AUC 0.652)
+2026-12-02 20:18:32,397 INFO train: logreg C=0.01  val PR-AUC=0.7505
+2026-12-02 20:18:33,396 INFO train: logreg C=0.1   val PR-AUC=0.7605
+2026-12-02 20:18:34,327 INFO train: logreg C=1.0   val PR-AUC=0.7607
+2026-12-02 20:19:03,542 INFO train: lgbm {'num_leaves': 15, 'min_child_samples': 20, 'scale_pos_weight': 1.0} iters=1600 val PR-AUC=0.7842 min cost=4850
+2026-12-02 20:19:42,310 INFO train: lgbm {'num_leaves': 15, 'min_child_samples': 20, 'scale_pos_weight': 5.0} iters=2191 val PR-AUC=0.7701 min cost=4969
+2026-12-02 20:20:09,506 INFO train: lgbm {'num_leaves': 15, 'min_child_samples': 20, 'scale_pos_weight': 25.0} iters=1355 val PR-AUC=0.7620 min cost=5164
+2026-12-02 20:20:53,523 INFO train: lgbm {'num_leaves': 15, 'min_child_samples': 20, 'scale_pos_weight': 'balanced'} iters=2387 val PR-AUC=0.7569 min cost=4903
+2026-12-02 20:21:18,725 INFO train: lgbm {'num_leaves': 15, 'min_child_samples': 100, 'scale_pos_weight': 1.0} iters=1342 val PR-AUC=0.7838 min cost=4850
+2026-12-02 20:21:47,798 INFO train: lgbm {'num_leaves': 15, 'min_child_samples': 100, 'scale_pos_weight': 5.0} iters=1529 val PR-AUC=0.7798 min cost=4865
+2026-12-02 20:22:19,477 INFO train: lgbm {'num_leaves': 15, 'min_child_samples': 100, 'scale_pos_weight': 25.0} iters=1684 val PR-AUC=0.7822 min cost=4865
+2026-12-02 20:23:11,495 INFO train: lgbm {'num_leaves': 15, 'min_child_samples': 100, 'scale_pos_weight': 'balanced'} iters=2992 val PR-AUC=0.7762 min cost=4845
+2026-12-02 20:23:39,357 INFO train: lgbm {'num_leaves': 31, 'min_child_samples': 20, 'scale_pos_weight': 1.0} iters=1275 val PR-AUC=0.7832 min cost=4840
+2026-12-02 20:24:03,490 INFO train: lgbm {'num_leaves': 31, 'min_child_samples': 20, 'scale_pos_weight': 5.0} iters=1100 val PR-AUC=0.7689 min cost=4984
+2026-12-02 20:25:07,236 INFO train: lgbm {'num_leaves': 31, 'min_child_samples': 20, 'scale_pos_weight': 25.0} iters=2455 val PR-AUC=0.7649 min cost=5039
+2026-12-02 20:26:08,056 INFO train: lgbm {'num_leaves': 31, 'min_child_samples': 20, 'scale_pos_weight': 'balanced'} iters=2998 val PR-AUC=0.7724 min cost=4860
+2026-12-02 20:26:29,400 INFO train: lgbm {'num_leaves': 31, 'min_child_samples': 100, 'scale_pos_weight': 1.0} iters=953 val PR-AUC=0.7826 min cost=4845
+2026-12-02 20:27:05,447 INFO train: lgbm {'num_leaves': 31, 'min_child_samples': 100, 'scale_pos_weight': 5.0} iters=1684 val PR-AUC=0.7795 min cost=4850
+2026-12-02 20:27:16,995 INFO train: lgbm {'num_leaves': 31, 'min_child_samples': 100, 'scale_pos_weight': 25.0} iters=395 val PR-AUC=0.7814 min cost=4859
+2026-12-02 20:28:15,062 INFO train: lgbm {'num_leaves': 31, 'min_child_samples': 100, 'scale_pos_weight': 'balanced'} iters=3000 val PR-AUC=0.7531 min cost=4851
+2026-12-02 20:28:46,819 INFO train: lgbm {'num_leaves': 63, 'min_child_samples': 20, 'scale_pos_weight': 1.0} iters=1335 val PR-AUC=0.7822 min cost=4840
+2026-12-02 20:29:15,865 INFO train: lgbm {'num_leaves': 63, 'min_child_samples': 20, 'scale_pos_weight': 5.0} iters=1161 val PR-AUC=0.7669 min cost=4954
+2026-12-02 20:30:08,298 INFO train: lgbm {'num_leaves': 63, 'min_child_samples': 20, 'scale_pos_weight': 25.0} iters=2355 val PR-AUC=0.7730 min cost=5019
+2026-12-02 20:31:13,069 INFO train: lgbm {'num_leaves': 63, 'min_child_samples': 20, 'scale_pos_weight': 'balanced'} iters=2989 val PR-AUC=0.7119 min cost=4865
+2026-12-02 20:31:23,403 INFO train: lgbm {'num_leaves': 63, 'min_child_samples': 100, 'scale_pos_weight': 1.0} iters=330 val PR-AUC=0.7823 min cost=4850
+2026-12-02 20:32:08,101 INFO train: lgbm {'num_leaves': 63, 'min_child_samples': 100, 'scale_pos_weight': 5.0} iters=1997 val PR-AUC=0.7828 min cost=4855
+2026-12-02 20:32:18,058 INFO train: lgbm {'num_leaves': 63, 'min_child_samples': 100, 'scale_pos_weight': 25.0} iters=292 val PR-AUC=0.7831 min cost=4844
+2026-12-02 20:32:40,992 INFO train: lgbm {'num_leaves': 63, 'min_child_samples': 100, 'scale_pos_weight': 'balanced'} iters=897 val PR-AUC=0.7513 min cost=4846
+2026-12-02 20:32:44,923 INFO train: selected {'num_leaves': 15, 'min_child_samples': 20, 'scale_pos_weight': 1.0} | val PR-AUC 0.7842 | threshold 0.3665 | val cost 4870 EUR

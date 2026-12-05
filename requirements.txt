@@ -1,0 +1,17 @@
+# Pinned direct dependencies (Python 3.12 - 3.13; numpy 2.5 needs >= 3.12). Fully resolved set: requirements.lock
+# Training & evaluation
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+joblib==1.6.0
+matplotlib==3.11.2
+# Serving
+fastapi==0.165.0
+pydantic==2.13.5
+uvicorn==0.54.0
+# Benchmarking & tests
+httpx==0.29.0
+pytest==9.1.1

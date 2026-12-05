@@ -1,0 +1,16 @@
+# data is fetched by `python -m src.data_pipeline` (102 MB, above GitHub's file limit)
+data/raw/
+data/processed/
+# large generated outputs (re-created by the benchmark)
+reports/batch_predictions_*.csv
+reports/batch_predictions_*.csv.summary.json
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+.idea/
+.vscode/

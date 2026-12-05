@@ -1,0 +1,137 @@
+{
+  "environment": {
+    "cpu_count": 2,
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "uvicorn_workers": 1,
+    "note": "client and server share the same 2 vCPUs"
+  },
+  "http_sequential": {
+    "client": {
+      "n": 2000,
+      "mean_ms": 14.49,
+      "p50_ms": 13.803,
+      "p95_ms": 18.317,
+      "p99_ms": 23.334,
+      "max_ms": 57.757
+    },
+    "server": {
+      "n": 2000,
+      "mean_ms": 13.166,
+      "p50_ms": 12.516,
+      "p95_ms": 16.595,
+      "p99_ms": 21.377,
+      "max_ms": 56.296
+    },
+    "errors": 0,
+    "throughput_rps": 69.0
+  },
+  "http_concurrent": [
+    {
+      "concurrency": 8,
+      "client": {
+        "n": 2000,
+        "mean_ms": 169.117,
+        "p50_ms": 168.051,
+        "p95_ms": 219.879,
+        "p99_ms": 252.921,
+        "max_ms": 304.478
+      },
+      "errors": 0,
+      "throughput_rps": 47.2
+    },
+    {
+      "concurrency": 32,
+      "client": {
+        "n": 2000,
+        "mean_ms": 673.844,
+        "p50_ms": 666.657,
+        "p95_ms": 878.848,
+        "p99_ms": 972.084,
+        "max_ms": 1117.288
+      },
+      "errors": 0,
+      "throughput_rps": 47.3
+    }
+  ],
+  "http_batch": [
+    {
+      "batch_size": 10,
+      "n": 30,
+      "mean_ms": 15.906,
+      "p50_ms": 15.303,
+      "p95_ms": 19.582,
+      "p99_ms": 22.09,
+      "max_ms": 22.991,
+      "records_per_sec_at_p50": 653.5
+    },
+    {
+      "batch_size": 100,
+      "n": 30,
+      "mean_ms": 29.589,
+      "p50_ms": 29.134,
+      "p95_ms": 33.544,
+      "p99_ms": 34.128,
+      "max_ms": 34.25,
+      "records_per_sec_at_p50": 3432.4
+    },
+    {
+      "batch_size": 1000,
+      "n": 30,
+      "mean_ms": 168.885,
+      "p50_ms": 164.999,
+      "p95_ms": 183.753,
+      "p99_ms": 223.743,
+      "max_ms": 238.516,
+      "records_per_sec_at_p50": 6060.6
+    }
+  ],
+  "inprocess": {
+    "pipeline_predict_single_row": {
+      "n": 2000,
+      "mean_ms": 7.159,
+      "p50_ms": 6.796,
+      "p95_ms": 8.895,
+      "p99_ms": 11.978,
+      "max_ms": 155.648
+    },
+    "service_score_single_row": {
+      "n": 2000,
+      "mean_ms": 10.623,
+      "p50_ms": 9.957,
+      "p95_ms": 14.03,
+      "p99_ms": 16.612,
+      "max_ms": 189.169
+    },
+    "fallback_rule_single_row": {
+      "n": 2000,
+      "mean_ms": 0.885,
+      "p50_ms": 0.774,
+      "p95_ms": 0.883,
+      "p99_ms": 1.175,
+      "max_ms": 198.093
+    },
+    "vectorised_full_test_split": {
+      "rows": 56746,
+      "best_seconds": 6.077,
+      "records_per_sec": 9337.8
+    }
+  },
+  "batch_cli": {
+    "input": "/home/claude/mini-production-ml-system/data/processed/test.parquet",
+    "output": "/home/claude/mini-production-ml-system/reports/batch_predictions_test.csv",
+    "rows_read": 56746,
+    "rows_scored": 56746,
+    "rows_rejected": 0,
+    "rows_flagged": 64,
+    "scoring_paths": {
+      "model": 56746
+    },
+    "read_seconds": 0.026,
+    "scoring_seconds": 6.431,
+    "total_seconds": 6.687,
+    "scoring_records_per_sec": 8823.3,
+    "end_to_end_records_per_sec": 8485.9,
+    "model_version": "fraud-lgbm-1.0.0"
+  }
+}

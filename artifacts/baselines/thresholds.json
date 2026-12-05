@@ -1,0 +1,6 @@
+{
+  "dummy_prior": Infinity,
+  "heuristic_rule": 2.1465374195,
+  "logistic_regression": 0.9990019126429578,
+  "lightgbm": 0.36654275126298475
+}

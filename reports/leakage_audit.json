@@ -1,0 +1,46 @@
+{
+  "data_checks": [
+    {
+      "check": "Temporal ordering: max(train.Time) < min(val.Time) and max(val.Time) < min(test.Time)",
+      "passed": true,
+      "detail": "train ends 120392s, val 120393-145233s, test starts 145234s"
+    },
+    {
+      "check": "No identical feature vector appears in train and in val/test",
+      "passed": true,
+      "detail": "overlapping rows: val=0, test=0"
+    },
+    {
+      "check": "Target and raw Time index are not model features",
+      "passed": true,
+      "detail": "model features = V1..V28, log_amount, hour_sin, hour_cos (31)"
+    },
+    {
+      "check": "No feature uses future information (no rolling/aggregate features over time)",
+      "passed": true,
+      "detail": "all features are computed from the single transaction row"
+    },
+    {
+      "check": "Known limitation: V1..V28 are PCA components computed by the data provider",
+      "passed": null,
+      "detail": "the provider fitted PCA on the full dataset before release; this cannot be undone and is documented as residual risk (PCA is unsupervised, no label leak)"
+    }
+  ],
+  "fit_checks": [
+    {
+      "check": "Imputer medians equal training-split medians (and differ from validation medians)",
+      "passed": true,
+      "detail": "31 medians re-computed from 170235 training rows"
+    },
+    {
+      "check": "Clipping bounds equal training-split quantiles",
+      "passed": true,
+      "detail": "q0.05% / q99.95% learned in fit() on train only"
+    },
+    {
+      "check": "Threshold, early stopping and model selection use validation only; test is unread",
+      "passed": true,
+      "detail": "load_split('test') raises PermissionError inside train.py"
+    }
+  ]
+}

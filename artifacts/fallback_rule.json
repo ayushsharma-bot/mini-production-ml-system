@@ -1,0 +1,12 @@
+{
+  "feature": "V17",
+  "direction": "below",
+  "sign": -1.0,
+  "score_threshold": 2.1465374195,
+  "raw_threshold": -2.1465374195,
+  "train_pr_auc": 0.6520324794160859,
+  "p_fraud_if_fires": 0.4696969696969697,
+  "p_fraud_if_not": 0.00045872368954992147,
+  "description": "flag if V17 < -2.147",
+  "prior_fraud_rate": 0.002008987575997885
+}

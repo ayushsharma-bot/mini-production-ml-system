@@ -11,6 +11,8 @@ Measures
   4. In-process decomposition (no HTTP): pipeline-only and service.score single-row latency
   5. Fallback mode (model disabled): single-row latency of the degraded path
   6. Batch CLI end-to-end throughput on the full test split
+Everything is repeated --repeats times (default 3) with a fresh server each time;
+reports/benchmark.json holds every run plus medians and [min, max] ranges.
 Payloads are real transactions sampled from the test split.
 Writes reports/benchmark.json and reports/figures/latency_cdf.png.
 """
@@ -210,18 +212,7 @@ def plot_cdf(results: dict, path) -> None:
     plt.close(fig)
 
 
-def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Latency / throughput benchmark")
-    parser.add_argument("--url", default=None)
-    parser.add_argument("--spawn-server", action="store_true")
-    parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--n", type=int, default=2000)
-    args = parser.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    logging.getLogger("httpx").setLevel(logging.WARNING)
-
-    test = pd.read_parquet(PROCESSED_DIR / "test.parquet")
-    payloads = make_payloads(test, args.n)
+def run_once(args, test: pd.DataFrame, payloads: list[dict]) -> dict:
     proc = None
     if args.spawn_server or not args.url:
         proc = spawn_server(args.port)
@@ -241,38 +232,94 @@ def main(argv=None) -> int:
         if proc:
             proc.terminate()
             proc.wait(timeout=10)
-
     log.info("in-process decomposition")
     inproc = inprocess(test, min(args.n, 2000))
     log.info("batch CLI on the full test split")
     cli = predict_batch.run(PROCESSED_DIR / "test.parquet", REPORT_DIR / "batch_predictions_test.csv",
                             id_col="transaction_id")
+    return {"http_sequential": seq, "http_concurrent": conc, "http_batch": batch,
+            "inprocess": inproc, "batch_cli": cli}
+
+
+def _strip(o):
+    if isinstance(o, dict):
+        return {k: _strip(v) for k, v in o.items() if not k.startswith("_")}
+    if isinstance(o, list):
+        return [_strip(v) for v in o]
+    return o
+
+
+def summarise(runs: list[dict]) -> dict:
+    """Median and [min, max] across repeats for every headline number."""
+    def mr(values):
+        v = np.asarray(values, dtype=float)
+        return {"median": round(float(np.median(v)), 3), "min": round(float(v.min()), 3),
+                "max": round(float(v.max()), 3)}
+
+    out = {"http_sequential": {k: mr([r["http_sequential"]["client"][k] for r in runs])
+                               for k in ("p50_ms", "p95_ms", "p99_ms")}}
+    out["http_sequential"]["throughput_rps"] = mr([r["http_sequential"]["throughput_rps"] for r in runs])
+    out["http_sequential"]["server_p50_ms"] = mr([r["http_sequential"]["server"]["p50_ms"] for r in runs])
+    out["http_sequential"]["server_p99_ms"] = mr([r["http_sequential"]["server"]["p99_ms"] for r in runs])
+    for i, c in enumerate((8, 32)):
+        key = f"http_concurrency_{c}"
+        out[key] = {k: mr([r["http_concurrent"][i]["client"][k] for r in runs])
+                    for k in ("p50_ms", "p95_ms", "p99_ms")}
+        out[key]["throughput_rps"] = mr([r["http_concurrent"][i]["throughput_rps"] for r in runs])
+        out[key]["errors_total"] = int(sum(r["http_concurrent"][i]["errors"] for r in runs))
+    for j, size in enumerate((10, 100, 1000)):
+        out[f"http_batch_{size}"] = {k: mr([r["http_batch"][j][k] for r in runs])
+                                     for k in ("p50_ms", "p95_ms", "p99_ms", "records_per_sec_at_p50")}
+    for name in ("sklearn_pipeline_single_row", "compiled_numpy_single_row",
+                 "service_score_single_row", "fallback_rule_single_row"):
+        out[f"inprocess_{name}"] = {k: mr([r["inprocess"][name][k] for r in runs]) for k in ("p50_ms", "p99_ms")}
+    out["inprocess_vectorised_records_per_sec"] = mr(
+        [r["inprocess"]["vectorised_full_test_split"]["records_per_sec"] for r in runs])
+    out["batch_cli_end_to_end_records_per_sec"] = mr([r["batch_cli"]["end_to_end_records_per_sec"] for r in runs])
+    return out
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Latency / throughput benchmark")
+    parser.add_argument("--url", default=None)
+    parser.add_argument("--spawn-server", action="store_true")
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--n", type=int, default=2000)
+    parser.add_argument("--repeats", type=int, default=3,
+                        help="independent runs (fresh server each); medians and ranges are reported")
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+
+    test = pd.read_parquet(PROCESSED_DIR / "test.parquet")
+    payloads = make_payloads(test, args.n)
+    runs = []
+    for k in range(args.repeats):
+        log.info("=== repeat %d/%d ===", k + 1, args.repeats)
+        runs.append(run_once(args, test, payloads))
+
+    # the run with the median sequential p50 provides the latency CDF and the detailed blocks
+    order = np.argsort([r["http_sequential"]["client"]["p50_ms"] for r in runs])
+    median_run = runs[int(order[len(order) // 2])]
+    FIGURE_DIR.mkdir(parents=True, exist_ok=True)
+    plot_cdf(median_run, FIGURE_DIR / "latency_cdf.png")
 
     results = {
         "environment": {"cpu_count": os.cpu_count(), "platform": platform.platform(),
                         "python": platform.python_version(), "uvicorn_workers": 1,
-                        "note": "client and server share the same 2 vCPUs"},
-        "http_sequential": seq, "http_concurrent": conc, "http_batch": batch,
-        "inprocess": inproc, "batch_cli": cli,
+                        "repeats": args.repeats, "requests_per_scenario": args.n,
+                        "note": "client and server share the same 2 vCPUs; fresh server per repeat"},
+        "summary": summarise(runs),
+        **_strip(median_run),
+        "runs": [_strip(r) for r in runs],
     }
-    FIGURE_DIR.mkdir(parents=True, exist_ok=True)
-    plot_cdf(results, FIGURE_DIR / "latency_cdf.png")
-
-    def strip(o):
-        if isinstance(o, dict):
-            return {k: strip(v) for k, v in o.items() if not k.startswith("_")}
-        if isinstance(o, list):
-            return [strip(v) for v in o]
-        return o
-
-    (REPORT_DIR / "benchmark.json").write_text(json.dumps(strip(results), indent=2))
-    s = seq["client"]
-    log.info("sequential: p50 %.2f ms  p95 %.2f ms  p99 %.2f ms  (%.0f req/s)",
-             s["p50_ms"], s["p95_ms"], s["p99_ms"], seq["throughput_rps"])
-    for c in conc:
-        log.info("concurrency %d: p50 %.2f  p95 %.2f  p99 %.2f ms  (%.0f req/s, %d errors)",
-                 c["concurrency"], c["client"]["p50_ms"], c["client"]["p95_ms"],
-                 c["client"]["p99_ms"], c["throughput_rps"], c["errors"])
+    (REPORT_DIR / "benchmark.json").write_text(json.dumps(results, indent=2))
+    sm = results["summary"]
+    for key in ("http_sequential", "http_concurrency_8", "http_concurrency_32"):
+        v = sm[key]
+        log.info("%-20s p50 %.2f [%.2f-%.2f]  p95 %.2f  p99 %.2f [%.2f-%.2f] ms  %.0f req/s",
+                 key, v["p50_ms"]["median"], v["p50_ms"]["min"], v["p50_ms"]["max"], v["p95_ms"]["median"],
+                 v["p99_ms"]["median"], v["p99_ms"]["min"], v["p99_ms"]["max"], v["throughput_rps"]["median"])
     return 0
 
 

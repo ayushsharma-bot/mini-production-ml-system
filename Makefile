@@ -1,7 +1,7 @@
 # Convenience targets (Linux/macOS). On Windows run the commands in README.md directly.
 PY ?= python
 
-.PHONY: install data train evaluate robustness all serve benchmark drift test
+.PHONY: install data eda train evaluate robustness all serve benchmark drift test
 
 install:
 	$(PY) -m pip install -r requirements.txt
@@ -18,7 +18,10 @@ evaluate:
 robustness:
 	$(PY) -m src.robustness
 
-all: data train evaluate robustness drift benchmark test
+eda:
+	$(PY) -m src.eda
+
+all: data eda train evaluate robustness drift benchmark test
 
 serve:
 	uvicorn serving.app:app --host 0.0.0.0 --port 8000

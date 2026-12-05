@@ -15,8 +15,8 @@ benchmarks, and PSI/KS drift monitoring.
 | **LightGBM (served)** | **0.800 (0.711–0.878)** | **0.86** | **0.74** | **64** | **3,188 (−62%)** |
 
 Online latency (FastAPI, 1 uvicorn worker, 2 vCPUs shared with the load generator):
-**p50 2.4 ms · p95 3.1 ms · p99 4.3 ms** sequential (407 req/s); 553 req/s at 8 concurrent
-requests with 0 errors. Batch CLI: **14,600 records/s** end-to-end.
+**p50 1.9 ms · p95 2.4 ms · p99 2.9 ms** sequential (504 req/s); 670 req/s at 8 concurrent
+requests with 0 errors. Batch CLI: **16,300 records/s** end-to-end. Medians of 3 independent runs.
 
 ---
 
@@ -44,10 +44,11 @@ uvicorn serving.app:app --host 0.0.0.0 --port 8000 # API docs at http://localhos
 
 ```bash
 python -m src.data_pipeline          # download (102 MB, SHA-256 verified), dedupe, temporal split, leakage audit
+python -m src.eda                    # exploratory figure from the training split only
 python -m src.train                  # baselines + 24-config LightGBM grid, threshold, artifacts (~15 min on 2 vCPUs)
 python -m src.evaluate               # test-split metrics, bootstrap CIs, figures (only step that reads test)
 python -m monitoring.drift --scenarios   # PSI/KS drift report incl. simulated incidents
-python -m serving.benchmark --spawn-server  # latency percentiles, throughput, batch CLI timing
+python -m serving.benchmark --spawn-server  # latency percentiles, throughput, batch CLI timing (3 repeats)
 python -m src.robustness             # rolling-origin CV, cost sensitivity, calibration (~2 min)
 ```
 
@@ -171,9 +172,9 @@ mini-production-ml-system/
 * **Robust threshold:** the validation cost curve is flat from t ≈ 0.16 to 0.65. The raw argmin sits exactly
   on one fraud's score, where moving t by 0.00003 adds EUR 329. The service uses the median of all thresholds
   within 1% of the minimum cost (t = 0.367).
-* **Fast, verified inference:** the sklearn/pandas pipeline costs ~7 ms per row, mostly DataFrame overhead.
+* **Fast, verified inference:** the sklearn/pandas pipeline costs ~5.6 ms per row, mostly DataFrame overhead.
   `CompiledScorer` reuses the fitted parameters in NumPy (0.2 ms). Its output is asserted equal to the
-  pipeline at start-up and in tests. Sequential p50 dropped from 13.8 ms to 2.4 ms
+  pipeline at start-up and in tests. Sequential p50 dropped from 13.8 ms to 1.9 ms
   (`reports/benchmark_before_optimisation.json` vs `reports/benchmark.json`).
 * **Drift alerts that matter:** on genuine next-day data 7 PCA features exceed PSI 0.25 while score PSI is
   0.008 and recall is unchanged. Hard alerts are therefore limited to the dominant features (V14, V10, V17),

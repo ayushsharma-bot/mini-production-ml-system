@@ -1,128 +1,334 @@
 {
   "environment": {
     "cpu_count": 2,
-    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
     "python": "3.13.18",
     "uvicorn_workers": 1,
-    "note": "client and server share the same 2 vCPUs"
+    "repeats": 3,
+    "requests_per_scenario": 2000,
+    "note": "client and server share the same 2 vCPUs; fresh server per repeat"
+  },
+  "summary": {
+    "http_sequential": {
+      "p50_ms": {
+        "median": 1.879,
+        "min": 1.814,
+        "max": 1.915
+      },
+      "p95_ms": {
+        "median": 2.389,
+        "min": 2.26,
+        "max": 2.411
+      },
+      "p99_ms": {
+        "median": 2.891,
+        "min": 2.526,
+        "max": 3.161
+      },
+      "throughput_rps": {
+        "median": 503.6,
+        "min": 502.2,
+        "max": 537.6
+      },
+      "server_p50_ms": {
+        "median": 1.069,
+        "min": 1.036,
+        "max": 1.072
+      },
+      "server_p99_ms": {
+        "median": 1.693,
+        "min": 1.584,
+        "max": 1.794
+      }
+    },
+    "http_concurrency_8": {
+      "p50_ms": {
+        "median": 10.831,
+        "min": 10.807,
+        "max": 11.026
+      },
+      "p95_ms": {
+        "median": 17.703,
+        "min": 17.652,
+        "max": 17.827
+      },
+      "p99_ms": {
+        "median": 24.024,
+        "min": 23.115,
+        "max": 31.374
+      },
+      "throughput_rps": {
+        "median": 669.5,
+        "min": 666.4,
+        "max": 674.0
+      },
+      "errors_total": 0
+    },
+    "http_concurrency_32": {
+      "p50_ms": {
+        "median": 43.086,
+        "min": 42.107,
+        "max": 46.831
+      },
+      "p95_ms": {
+        "median": 163.544,
+        "min": 154.539,
+        "max": 166.22
+      },
+      "p99_ms": {
+        "median": 245.078,
+        "min": 234.338,
+        "max": 253.818
+      },
+      "throughput_rps": {
+        "median": 524.1,
+        "min": 488.3,
+        "max": 528.9
+      },
+      "errors_total": 0
+    },
+    "http_batch_10": {
+      "p50_ms": {
+        "median": 3.199,
+        "min": 3.193,
+        "max": 3.79
+      },
+      "p95_ms": {
+        "median": 3.775,
+        "min": 3.591,
+        "max": 5.059
+      },
+      "p99_ms": {
+        "median": 5.193,
+        "min": 3.92,
+        "max": 8.386
+      },
+      "records_per_sec_at_p50": {
+        "median": 3126.0,
+        "min": 2638.5,
+        "max": 3131.9
+      }
+    },
+    "http_batch_100": {
+      "p50_ms": {
+        "median": 15.167,
+        "min": 15.05,
+        "max": 15.299
+      },
+      "p95_ms": {
+        "median": 16.357,
+        "min": 15.89,
+        "max": 21.261
+      },
+      "p99_ms": {
+        "median": 20.426,
+        "min": 17.771,
+        "max": 25.874
+      },
+      "records_per_sec_at_p50": {
+        "median": 6593.3,
+        "min": 6536.4,
+        "max": 6644.5
+      }
+    },
+    "http_batch_1000": {
+      "p50_ms": {
+        "median": 133.127,
+        "min": 132.647,
+        "max": 133.238
+      },
+      "p95_ms": {
+        "median": 143.8,
+        "min": 139.661,
+        "max": 210.797
+      },
+      "p99_ms": {
+        "median": 195.462,
+        "min": 185.936,
+        "max": 214.539
+      },
+      "records_per_sec_at_p50": {
+        "median": 7511.6,
+        "min": 7505.4,
+        "max": 7538.8
+      }
+    },
+    "inprocess_sklearn_pipeline_single_row": {
+      "p50_ms": {
+        "median": 5.578,
+        "min": 5.561,
+        "max": 5.69
+      },
+      "p99_ms": {
+        "median": 7.957,
+        "min": 7.149,
+        "max": 8.006
+      }
+    },
+    "inprocess_compiled_numpy_single_row": {
+      "p50_ms": {
+        "median": 0.202,
+        "min": 0.2,
+        "max": 0.206
+      },
+      "p99_ms": {
+        "median": 0.319,
+        "min": 0.307,
+        "max": 0.325
+      }
+    },
+    "inprocess_service_score_single_row": {
+      "p50_ms": {
+        "median": 0.504,
+        "min": 0.498,
+        "max": 0.506
+      },
+      "p99_ms": {
+        "median": 0.629,
+        "min": 0.613,
+        "max": 0.898
+      }
+    },
+    "inprocess_fallback_rule_single_row": {
+      "p50_ms": {
+        "median": 0.085,
+        "min": 0.084,
+        "max": 0.09
+      },
+      "p99_ms": {
+        "median": 0.139,
+        "min": 0.139,
+        "max": 0.254
+      }
+    },
+    "inprocess_vectorised_records_per_sec": {
+      "median": 19999.6,
+      "min": 19601.8,
+      "max": 20055.8
+    },
+    "batch_cli_end_to_end_records_per_sec": {
+      "median": 16280.9,
+      "min": 16252.5,
+      "max": 17041.8
+    }
   },
   "http_sequential": {
     "client": {
       "n": 2000,
-      "mean_ms": 2.451,
-      "p50_ms": 2.366,
-      "p95_ms": 3.071,
-      "p99_ms": 4.252,
-      "max_ms": 12.133
+      "mean_ms": 1.983,
+      "p50_ms": 1.879,
+      "p95_ms": 2.411,
+      "p99_ms": 3.161,
+      "max_ms": 41.827
     },
     "server": {
       "n": 2000,
-      "mean_ms": 1.365,
-      "p50_ms": 1.303,
-      "p95_ms": 1.772,
-      "p99_ms": 2.573,
-      "max_ms": 7.211
+      "mean_ms": 1.118,
+      "p50_ms": 1.069,
+      "p95_ms": 1.425,
+      "p99_ms": 1.794,
+      "max_ms": 4.767
     },
     "errors": 0,
-    "throughput_rps": 407.4
+    "throughput_rps": 503.6
   },
   "http_concurrent": [
     {
       "concurrency": 8,
       "client": {
         "n": 2000,
-        "mean_ms": 14.049,
-        "p50_ms": 12.778,
-        "p95_ms": 23.933,
-        "p99_ms": 32.888,
-        "max_ms": 117.22
+        "mean_ms": 11.688,
+        "p50_ms": 10.807,
+        "p95_ms": 17.652,
+        "p99_ms": 31.374,
+        "max_ms": 91.499
       },
       "errors": 0,
-      "throughput_rps": 553.4
+      "throughput_rps": 669.5
     },
     {
       "concurrency": 32,
       "client": {
         "n": 2000,
-        "mean_ms": 84.449,
-        "p50_ms": 63.261,
-        "p95_ms": 221.397,
-        "p99_ms": 333.905,
-        "max_ms": 671.626
+        "mean_ms": 63.669,
+        "p50_ms": 46.831,
+        "p95_ms": 166.22,
+        "p99_ms": 253.818,
+        "max_ms": 350.084
       },
       "errors": 0,
-      "throughput_rps": 367.9
+      "throughput_rps": 488.3
     }
   ],
   "http_batch": [
     {
       "batch_size": 10,
       "n": 30,
-      "mean_ms": 3.736,
-      "p50_ms": 3.686,
-      "p95_ms": 4.001,
-      "p99_ms": 4.573,
-      "max_ms": 4.806,
-      "records_per_sec_at_p50": 2713.0
+      "mean_ms": 3.879,
+      "p50_ms": 3.79,
+      "p95_ms": 5.059,
+      "p99_ms": 5.193,
+      "max_ms": 5.204,
+      "records_per_sec_at_p50": 2638.5
     },
     {
       "batch_size": 100,
       "n": 30,
-      "mean_ms": 18.157,
-      "p50_ms": 17.853,
-      "p95_ms": 20.356,
-      "p99_ms": 23.339,
-      "max_ms": 24.073,
-      "records_per_sec_at_p50": 5601.3
+      "mean_ms": 16.364,
+      "p50_ms": 15.167,
+      "p95_ms": 21.261,
+      "p99_ms": 25.874,
+      "max_ms": 27.181,
+      "records_per_sec_at_p50": 6593.3
     },
     {
       "batch_size": 1000,
       "n": 30,
-      "mean_ms": 166.939,
-      "p50_ms": 161.465,
-      "p95_ms": 201.95,
-      "p99_ms": 244.844,
-      "max_ms": 259.646,
-      "records_per_sec_at_p50": 6193.3
+      "mean_ms": 146.733,
+      "p50_ms": 133.127,
+      "p95_ms": 210.797,
+      "p99_ms": 214.539,
+      "max_ms": 216.051,
+      "records_per_sec_at_p50": 7511.6
     }
   ],
   "inprocess": {
     "sklearn_pipeline_single_row": {
       "n": 2000,
-      "mean_ms": 7.115,
-      "p50_ms": 6.834,
-      "p95_ms": 8.209,
-      "p99_ms": 10.346,
-      "max_ms": 140.795
+      "mean_ms": 5.813,
+      "p50_ms": 5.69,
+      "p95_ms": 6.423,
+      "p99_ms": 7.149,
+      "max_ms": 89.231
     },
     "compiled_numpy_single_row": {
       "n": 2000,
-      "mean_ms": 0.206,
-      "p50_ms": 0.201,
-      "p95_ms": 0.243,
-      "p99_ms": 0.274,
-      "max_ms": 0.578
+      "mean_ms": 0.218,
+      "p50_ms": 0.202,
+      "p95_ms": 0.278,
+      "p99_ms": 0.307,
+      "max_ms": 2.865
     },
     "service_score_single_row": {
       "n": 2000,
-      "mean_ms": 0.504,
-      "p50_ms": 0.493,
-      "p95_ms": 0.569,
-      "p99_ms": 0.716,
-      "max_ms": 1.967
+      "mean_ms": 0.502,
+      "p50_ms": 0.498,
+      "p95_ms": 0.56,
+      "p99_ms": 0.613,
+      "max_ms": 1.639
     },
     "fallback_rule_single_row": {
       "n": 2000,
-      "mean_ms": 0.134,
-      "p50_ms": 0.121,
-      "p95_ms": 0.186,
-      "p99_ms": 0.338,
-      "max_ms": 0.747
+      "mean_ms": 0.09,
+      "p50_ms": 0.084,
+      "p95_ms": 0.119,
+      "p99_ms": 0.139,
+      "max_ms": 0.558
     },
     "vectorised_full_test_split": {
       "rows": 56746,
-      "best_seconds": 3.37,
-      "records_per_sec": 16838.5
+      "best_seconds": 2.895,
+      "records_per_sec": 19601.8
     }
   },
   "batch_cli": {
@@ -135,11 +341,427 @@
     "scoring_paths": {
       "model": 56746
     },
-    "read_seconds": 0.027,
-    "scoring_seconds": 3.625,
-    "total_seconds": 3.885,
-    "scoring_records_per_sec": 15652.5,
-    "end_to_end_records_per_sec": 14607.8,
+    "read_seconds": 0.019,
+    "scoring_seconds": 3.278,
+    "total_seconds": 3.485,
+    "scoring_records_per_sec": 17308.8,
+    "end_to_end_records_per_sec": 16280.9,
     "model_version": "fraud-lgbm-1.0.0"
-  }
+  },
+  "runs": [
+    {
+      "http_sequential": {
+        "client": {
+          "n": 2000,
+          "mean_ms": 1.857,
+          "p50_ms": 1.814,
+          "p95_ms": 2.26,
+          "p99_ms": 2.526,
+          "max_ms": 5.606
+        },
+        "server": {
+          "n": 2000,
+          "mean_ms": 1.062,
+          "p50_ms": 1.036,
+          "p95_ms": 1.233,
+          "p99_ms": 1.584,
+          "max_ms": 3.568
+        },
+        "errors": 0,
+        "throughput_rps": 537.6
+      },
+      "http_concurrent": [
+        {
+          "concurrency": 8,
+          "client": {
+            "n": 2000,
+            "mean_ms": 11.561,
+            "p50_ms": 10.831,
+            "p95_ms": 17.703,
+            "p99_ms": 24.024,
+            "max_ms": 91.361
+          },
+          "errors": 0,
+          "throughput_rps": 674.0
+        },
+        {
+          "concurrency": 32,
+          "client": {
+            "n": 2000,
+            "mean_ms": 59.317,
+            "p50_ms": 42.107,
+            "p95_ms": 163.544,
+            "p99_ms": 245.078,
+            "max_ms": 384.283
+          },
+          "errors": 0,
+          "throughput_rps": 524.1
+        }
+      ],
+      "http_batch": [
+        {
+          "batch_size": 10,
+          "n": 30,
+          "mean_ms": 3.256,
+          "p50_ms": 3.199,
+          "p95_ms": 3.775,
+          "p99_ms": 3.92,
+          "max_ms": 3.945,
+          "records_per_sec_at_p50": 3126.0
+        },
+        {
+          "batch_size": 100,
+          "n": 30,
+          "mean_ms": 15.322,
+          "p50_ms": 15.05,
+          "p95_ms": 16.357,
+          "p99_ms": 20.426,
+          "max_ms": 21.868,
+          "records_per_sec_at_p50": 6644.5
+        },
+        {
+          "batch_size": 1000,
+          "n": 30,
+          "mean_ms": 134.862,
+          "p50_ms": 132.647,
+          "p95_ms": 139.661,
+          "p99_ms": 185.936,
+          "max_ms": 204.145,
+          "records_per_sec_at_p50": 7538.8
+        }
+      ],
+      "inprocess": {
+        "sklearn_pipeline_single_row": {
+          "n": 2000,
+          "mean_ms": 5.776,
+          "p50_ms": 5.578,
+          "p95_ms": 6.388,
+          "p99_ms": 8.006,
+          "max_ms": 146.859
+        },
+        "compiled_numpy_single_row": {
+          "n": 2000,
+          "mean_ms": 0.216,
+          "p50_ms": 0.2,
+          "p95_ms": 0.278,
+          "p99_ms": 0.319,
+          "max_ms": 0.688
+        },
+        "service_score_single_row": {
+          "n": 2000,
+          "mean_ms": 0.534,
+          "p50_ms": 0.504,
+          "p95_ms": 0.766,
+          "p99_ms": 0.898,
+          "max_ms": 3.065
+        },
+        "fallback_rule_single_row": {
+          "n": 2000,
+          "mean_ms": 0.115,
+          "p50_ms": 0.09,
+          "p95_ms": 0.199,
+          "p99_ms": 0.254,
+          "max_ms": 4.41
+        },
+        "vectorised_full_test_split": {
+          "rows": 56746,
+          "best_seconds": 2.837,
+          "records_per_sec": 19999.6
+        }
+      },
+      "batch_cli": {
+        "input": "/home/claude/mini-production-ml-system/data/processed/test.parquet",
+        "output": "/home/claude/mini-production-ml-system/reports/batch_predictions_test.csv",
+        "rows_read": 56746,
+        "rows_scored": 56746,
+        "rows_rejected": 0,
+        "rows_flagged": 64,
+        "scoring_paths": {
+          "model": 56746
+        },
+        "read_seconds": 0.029,
+        "scoring_seconds": 3.259,
+        "total_seconds": 3.492,
+        "scoring_records_per_sec": 17409.7,
+        "end_to_end_records_per_sec": 16252.5,
+        "model_version": "fraud-lgbm-1.0.0"
+      }
+    },
+    {
+      "http_sequential": {
+        "client": {
+          "n": 2000,
+          "mean_ms": 1.983,
+          "p50_ms": 1.879,
+          "p95_ms": 2.411,
+          "p99_ms": 3.161,
+          "max_ms": 41.827
+        },
+        "server": {
+          "n": 2000,
+          "mean_ms": 1.118,
+          "p50_ms": 1.069,
+          "p95_ms": 1.425,
+          "p99_ms": 1.794,
+          "max_ms": 4.767
+        },
+        "errors": 0,
+        "throughput_rps": 503.6
+      },
+      "http_concurrent": [
+        {
+          "concurrency": 8,
+          "client": {
+            "n": 2000,
+            "mean_ms": 11.688,
+            "p50_ms": 10.807,
+            "p95_ms": 17.652,
+            "p99_ms": 31.374,
+            "max_ms": 91.499
+          },
+          "errors": 0,
+          "throughput_rps": 669.5
+        },
+        {
+          "concurrency": 32,
+          "client": {
+            "n": 2000,
+            "mean_ms": 63.669,
+            "p50_ms": 46.831,
+            "p95_ms": 166.22,
+            "p99_ms": 253.818,
+            "max_ms": 350.084
+          },
+          "errors": 0,
+          "throughput_rps": 488.3
+        }
+      ],
+      "http_batch": [
+        {
+          "batch_size": 10,
+          "n": 30,
+          "mean_ms": 3.879,
+          "p50_ms": 3.79,
+          "p95_ms": 5.059,
+          "p99_ms": 5.193,
+          "max_ms": 5.204,
+          "records_per_sec_at_p50": 2638.5
+        },
+        {
+          "batch_size": 100,
+          "n": 30,
+          "mean_ms": 16.364,
+          "p50_ms": 15.167,
+          "p95_ms": 21.261,
+          "p99_ms": 25.874,
+          "max_ms": 27.181,
+          "records_per_sec_at_p50": 6593.3
+        },
+        {
+          "batch_size": 1000,
+          "n": 30,
+          "mean_ms": 146.733,
+          "p50_ms": 133.127,
+          "p95_ms": 210.797,
+          "p99_ms": 214.539,
+          "max_ms": 216.051,
+          "records_per_sec_at_p50": 7511.6
+        }
+      ],
+      "inprocess": {
+        "sklearn_pipeline_single_row": {
+          "n": 2000,
+          "mean_ms": 5.813,
+          "p50_ms": 5.69,
+          "p95_ms": 6.423,
+          "p99_ms": 7.149,
+          "max_ms": 89.231
+        },
+        "compiled_numpy_single_row": {
+          "n": 2000,
+          "mean_ms": 0.218,
+          "p50_ms": 0.202,
+          "p95_ms": 0.278,
+          "p99_ms": 0.307,
+          "max_ms": 2.865
+        },
+        "service_score_single_row": {
+          "n": 2000,
+          "mean_ms": 0.502,
+          "p50_ms": 0.498,
+          "p95_ms": 0.56,
+          "p99_ms": 0.613,
+          "max_ms": 1.639
+        },
+        "fallback_rule_single_row": {
+          "n": 2000,
+          "mean_ms": 0.09,
+          "p50_ms": 0.084,
+          "p95_ms": 0.119,
+          "p99_ms": 0.139,
+          "max_ms": 0.558
+        },
+        "vectorised_full_test_split": {
+          "rows": 56746,
+          "best_seconds": 2.895,
+          "records_per_sec": 19601.8
+        }
+      },
+      "batch_cli": {
+        "input": "/home/claude/mini-production-ml-system/data/processed/test.parquet",
+        "output": "/home/claude/mini-production-ml-system/reports/batch_predictions_test.csv",
+        "rows_read": 56746,
+        "rows_scored": 56746,
+        "rows_rejected": 0,
+        "rows_flagged": 64,
+        "scoring_paths": {
+          "model": 56746
+        },
+        "read_seconds": 0.019,
+        "scoring_seconds": 3.278,
+        "total_seconds": 3.485,
+        "scoring_records_per_sec": 17308.8,
+        "end_to_end_records_per_sec": 16280.9,
+        "model_version": "fraud-lgbm-1.0.0"
+      }
+    },
+    {
+      "http_sequential": {
+        "client": {
+          "n": 2000,
+          "mean_ms": 1.988,
+          "p50_ms": 1.915,
+          "p95_ms": 2.389,
+          "p99_ms": 2.891,
+          "max_ms": 70.753
+        },
+        "server": {
+          "n": 2000,
+          "mean_ms": 1.105,
+          "p50_ms": 1.072,
+          "p95_ms": 1.318,
+          "p99_ms": 1.693,
+          "max_ms": 4.215
+        },
+        "errors": 0,
+        "throughput_rps": 502.2
+      },
+      "http_concurrent": [
+        {
+          "concurrency": 8,
+          "client": {
+            "n": 2000,
+            "mean_ms": 11.722,
+            "p50_ms": 11.026,
+            "p95_ms": 17.827,
+            "p99_ms": 23.115,
+            "max_ms": 100.535
+          },
+          "errors": 0,
+          "throughput_rps": 666.4
+        },
+        {
+          "concurrency": 32,
+          "client": {
+            "n": 2000,
+            "mean_ms": 58.676,
+            "p50_ms": 43.086,
+            "p95_ms": 154.539,
+            "p99_ms": 234.338,
+            "max_ms": 470.716
+          },
+          "errors": 0,
+          "throughput_rps": 528.9
+        }
+      ],
+      "http_batch": [
+        {
+          "batch_size": 10,
+          "n": 30,
+          "mean_ms": 3.47,
+          "p50_ms": 3.193,
+          "p95_ms": 3.591,
+          "p99_ms": 8.386,
+          "max_ms": 10.331,
+          "records_per_sec_at_p50": 3131.9
+        },
+        {
+          "batch_size": 100,
+          "n": 30,
+          "mean_ms": 15.452,
+          "p50_ms": 15.299,
+          "p95_ms": 15.89,
+          "p99_ms": 17.771,
+          "max_ms": 18.527,
+          "records_per_sec_at_p50": 6536.4
+        },
+        {
+          "batch_size": 1000,
+          "n": 30,
+          "mean_ms": 136.935,
+          "p50_ms": 133.238,
+          "p95_ms": 143.8,
+          "p99_ms": 195.462,
+          "max_ms": 215.547,
+          "records_per_sec_at_p50": 7505.4
+        }
+      ],
+      "inprocess": {
+        "sklearn_pipeline_single_row": {
+          "n": 2000,
+          "mean_ms": 5.676,
+          "p50_ms": 5.561,
+          "p95_ms": 5.939,
+          "p99_ms": 7.957,
+          "max_ms": 96.475
+        },
+        "compiled_numpy_single_row": {
+          "n": 2000,
+          "mean_ms": 0.222,
+          "p50_ms": 0.206,
+          "p95_ms": 0.284,
+          "p99_ms": 0.325,
+          "max_ms": 1.287
+        },
+        "service_score_single_row": {
+          "n": 2000,
+          "mean_ms": 0.509,
+          "p50_ms": 0.506,
+          "p95_ms": 0.567,
+          "p99_ms": 0.629,
+          "max_ms": 3.125
+        },
+        "fallback_rule_single_row": {
+          "n": 2000,
+          "mean_ms": 0.09,
+          "p50_ms": 0.085,
+          "p95_ms": 0.118,
+          "p99_ms": 0.139,
+          "max_ms": 0.616
+        },
+        "vectorised_full_test_split": {
+          "rows": 56746,
+          "best_seconds": 2.829,
+          "records_per_sec": 20055.8
+        }
+      },
+      "batch_cli": {
+        "input": "/home/claude/mini-production-ml-system/data/processed/test.parquet",
+        "output": "/home/claude/mini-production-ml-system/reports/batch_predictions_test.csv",
+        "rows_read": 56746,
+        "rows_scored": 56746,
+        "rows_rejected": 0,
+        "rows_flagged": 64,
+        "scoring_paths": {
+          "model": 56746
+        },
+        "read_seconds": 0.018,
+        "scoring_seconds": 3.129,
+        "total_seconds": 3.33,
+        "scoring_records_per_sec": 18134.7,
+        "end_to_end_records_per_sec": 17041.8,
+        "model_version": "fraud-lgbm-1.0.0"
+      }
+    }
+  ]
 }

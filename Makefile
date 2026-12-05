@@ -1,7 +1,7 @@
 # Convenience targets (Linux/macOS). On Windows run the commands in README.md directly.
 PY ?= python
 
-.PHONY: install data train evaluate all serve benchmark drift test
+.PHONY: install data train evaluate robustness all serve benchmark drift test
 
 install:
 	$(PY) -m pip install -r requirements.txt
@@ -15,7 +15,10 @@ train:
 evaluate:
 	$(PY) -m src.evaluate
 
-all: data train evaluate drift benchmark test
+robustness:
+	$(PY) -m src.robustness
+
+all: data train evaluate robustness drift benchmark test
 
 serve:
 	uvicorn serving.app:app --host 0.0.0.0 --port 8000

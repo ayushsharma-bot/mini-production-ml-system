@@ -11,26 +11,28 @@ from sklearn.metrics import average_precision_score, precision_recall_curve, roc
 from src.config import ALERT_COST_EUR, CHARGEBACK_FEE_EUR
 
 
-def fraud_loss(y, amount) -> np.ndarray:
+def fraud_loss(y, amount, fee: float = CHARGEBACK_FEE_EUR) -> np.ndarray:
     """Per-transaction loss if the fraud is missed (0 for legitimate rows)."""
     y = np.asarray(y)
-    return np.where(y == 1, np.asarray(amount, dtype=float) + CHARGEBACK_FEE_EUR, 0.0)
+    return np.where(y == 1, np.asarray(amount, dtype=float) + fee, 0.0)
 
 
-def total_cost(y, flagged, amount) -> float:
+def total_cost(y, flagged, amount, alert_cost: float = ALERT_COST_EUR,
+               fee: float = CHARGEBACK_FEE_EUR) -> float:
     flagged = np.asarray(flagged, dtype=bool)
-    missed = fraud_loss(y, amount)[~flagged].sum()
-    return float(ALERT_COST_EUR * flagged.sum() + missed)
+    missed = fraud_loss(y, amount, fee)[~flagged].sum()
+    return float(alert_cost * flagged.sum() + missed)
 
 
-def cost_curve(y, score, amount):
+def cost_curve(y, score, amount, alert_cost: float = ALERT_COST_EUR,
+               fee: float = CHARGEBACK_FEE_EUR):
     """Cost for every distinct threshold t (flag if score >= t), vectorised.
 
     Returns (thresholds, cost, n_alerts, recall, precision) sorted by descending threshold.
     """
     y = np.asarray(y)
     score = np.asarray(score, dtype=float)
-    loss = fraud_loss(y, amount)
+    loss = fraud_loss(y, amount, fee)
     order = np.argsort(-score, kind="stable")
     s_sorted, y_sorted, loss_sorted = score[order], y[order], loss[order]
     # last index of each run of equal scores -> flagging everything up to it
@@ -38,7 +40,7 @@ def cost_curve(y, score, amount):
     alerts = last + 1
     caught_loss = np.cumsum(loss_sorted)[last]
     tp = np.cumsum(y_sorted)[last]
-    cost = ALERT_COST_EUR * alerts + (loss.sum() - caught_loss)
+    cost = alert_cost * alerts + (loss.sum() - caught_loss)
     recall = tp / max(y.sum(), 1)
     precision = tp / alerts
     thresholds = s_sorted[last]
@@ -52,22 +54,23 @@ def cost_curve(y, score, amount):
     )
 
 
-def best_threshold(y, score, amount) -> tuple[float, float]:
+def best_threshold(y, score, amount, **costs) -> tuple[float, float]:
     """Raw argmin of the cost curve (can sit on a cliff edge with few positives)."""
-    thr, cost, *_ = cost_curve(y, score, amount)
+    thr, cost, *_ = cost_curve(y, score, amount, **costs)
     i = int(np.argmin(cost))
     return float(thr[i]), float(cost[i])
 
 
-def robust_threshold(y, score, amount, tol: float = 0.01) -> tuple[float, float, dict]:
+def robust_threshold(y, score, amount, tol: float = 0.01, **costs) -> tuple[float, float, dict]:
     """Centre of the near-optimal plateau of the cost curve.
 
     With ~60 positives the cost curve is a staircase and its argmin often sits
     exactly on one fraud's score, so a tiny score shift on new data misses that
     fraud. Instead take every threshold whose cost is within ``tol`` of the
     minimum and use the median of them: same expected cost, more margin.
+    ``costs`` optionally overrides alert_cost / fee (used by the sensitivity analysis).
     """
-    thr, cost, *_ = cost_curve(y, score, amount)
+    thr, cost, *_ = cost_curve(y, score, amount, **costs)
     finite = np.isfinite(thr)
     min_cost = cost.min()
     if cost[0] == min_cost:  # flagging nothing is optimal (e.g. a constant scorer)

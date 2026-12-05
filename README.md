@@ -48,6 +48,7 @@ python -m src.train                  # baselines + 24-config LightGBM grid, thre
 python -m src.evaluate               # test-split metrics, bootstrap CIs, figures (only step that reads test)
 python -m monitoring.drift --scenarios   # PSI/KS drift report incl. simulated incidents
 python -m serving.benchmark --spawn-server  # latency percentiles, throughput, batch CLI timing
+python -m src.robustness             # rolling-origin CV, cost sensitivity, calibration (~2 min)
 ```
 
 On Linux/macOS, `make all` runs the same sequence. Results are written to `reports/` (JSON + figures).
@@ -164,6 +165,9 @@ mini-production-ml-system/
   not improve validation PR-AUC (0.784 unweighted vs 0.776 for full balancing), so imbalance is handled at
   the decision layer: the threshold minimises expected cost
   (EUR 5 per alert + amount + EUR 10 fee per missed fraud).
+* **Robustness:** three-fold rolling-origin CV confirms the model choice (served LightGBM mean PR-AUC
+  0.759 ± 0.048 vs 0.702 ± 0.138 for logistic regression). Test savings stay between 50% and 67% across
+  12 alert-cost / fee settings. Brier skill vs the prior is 0.68 (`reports/robustness.json`).
 * **Robust threshold:** the validation cost curve is flat from t ≈ 0.16 to 0.65. The raw argmin sits exactly
   on one fraud's score, where moving t by 0.00003 adds EUR 329. The service uses the median of all thresholds
   within 1% of the minimum cost (t = 0.367).

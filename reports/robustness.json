@@ -1,0 +1,230 @@
+{
+  "rolling_origin_cv": {
+    "design": "expanding window on train+val; folds validate on 40-60%, 60-80%, 80-100% of rows",
+    "n_trees": 1600,
+    "folds": [
+      {
+        "fold": 1,
+        "train_rows": 90792,
+        "val_rows": 45396,
+        "val_frauds": 47,
+        "val_hours": [
+          17.6,
+          22.7
+        ],
+        "lightgbm_unweighted (served config)": 0.6950752648830768,
+        "lightgbm_balanced (spw = neg/pos)": 0.6701761696611056,
+        "logistic_regression (balanced)": 0.5116914024820836
+      },
+      {
+        "fold": 2,
+        "train_rows": 136188,
+        "val_rows": 45396,
+        "val_frauds": 89,
+        "val_hours": [
+          22.7,
+          34.8
+        ],
+        "lightgbm_unweighted (served config)": 0.8091933944038822,
+        "lightgbm_balanced (spw = neg/pos)": 0.737574137145206,
+        "logistic_regression (balanced)": 0.8330437248243788
+      },
+      {
+        "fold": 3,
+        "train_rows": 181584,
+        "val_rows": 45396,
+        "val_frauds": 52,
+        "val_hours": [
+          34.8,
+          40.3
+        ],
+        "lightgbm_unweighted (served config)": 0.7729024987199491,
+        "lightgbm_balanced (spw = neg/pos)": 0.7749459025660868,
+        "logistic_regression (balanced)": 0.7623251586882324
+      }
+    ],
+    "summary": {
+      "lightgbm_unweighted (served config)": {
+        "mean_pr_auc": 0.7590570526689694,
+        "std_pr_auc": 0.04760608612068258,
+        "wins": 1
+      },
+      "lightgbm_balanced (spw = neg/pos)": {
+        "mean_pr_auc": 0.7275654031241329,
+        "std_pr_auc": 0.04335362576743122,
+        "wins": 1
+      },
+      "logistic_regression (balanced)": {
+        "mean_pr_auc": 0.7023534286648982,
+        "std_pr_auc": 0.13787502812375746,
+        "wins": 1
+      }
+    }
+  },
+  "cost_sensitivity": [
+    {
+      "alert_cost_eur": 2.0,
+      "fee_eur": 0.0,
+      "threshold": 0.00018852876374041752,
+      "test_alerts": 587,
+      "test_recall": 0.8648648648648649,
+      "test_cost_eur": 2892.7300000000005,
+      "test_no_model_cost_eur": 7727.669999999999,
+      "test_saving_pct": 62.566595105639855
+    },
+    {
+      "alert_cost_eur": 2.0,
+      "fee_eur": 10.0,
+      "threshold": 0.00018843122739001697,
+      "test_alerts": 587,
+      "test_recall": 0.8648648648648649,
+      "test_cost_eur": 2992.7300000000005,
+      "test_no_model_cost_eur": 8467.669999999998,
+      "test_saving_pct": 64.65698356218415
+    },
+    {
+      "alert_cost_eur": 2.0,
+      "fee_eur": 25.0,
+      "threshold": 0.00018843122739001697,
+      "test_alerts": 587,
+      "test_recall": 0.8648648648648649,
+      "test_cost_eur": 3142.73,
+      "test_no_model_cost_eur": 9577.67,
+      "test_saving_pct": 67.18690453941304
+    },
+    {
+      "alert_cost_eur": 5.0,
+      "fee_eur": 0.0,
+      "threshold": 0.36654275126298475,
+      "test_alerts": 64,
+      "test_recall": 0.7432432432432432,
+      "test_cost_eur": 2998.17,
+      "test_no_model_cost_eur": 7727.669999999999,
+      "test_saving_pct": 61.20214760723477
+    },
+    {
+      "alert_cost_eur": 5.0,
+      "fee_eur": 10.0,
+      "threshold": 0.36654275126298475,
+      "test_alerts": 64,
+      "test_recall": 0.7432432432432432,
+      "test_cost_eur": 3188.17,
+      "test_no_model_cost_eur": 8467.669999999998,
+      "test_saving_pct": 62.34891062122164
+    },
+    {
+      "alert_cost_eur": 5.0,
+      "fee_eur": 25.0,
+      "threshold": 0.335997488810702,
+      "test_alerts": 65,
+      "test_recall": 0.7567567567567568,
+      "test_cost_eur": 3413.2699999999995,
+      "test_no_model_cost_eur": 9577.67,
+      "test_saving_pct": 64.36220918031212
+    },
+    {
+      "alert_cost_eur": 10.0,
+      "fee_eur": 0.0,
+      "threshold": 0.565721291717534,
+      "test_alerts": 61,
+      "test_recall": 0.7297297297297297,
+      "test_cost_eur": 3293.07,
+      "test_no_model_cost_eur": 7727.669999999999,
+      "test_saving_pct": 57.385990861410995
+    },
+    {
+      "alert_cost_eur": 10.0,
+      "fee_eur": 10.0,
+      "threshold": 0.5459670831251133,
+      "test_alerts": 61,
+      "test_recall": 0.7297297297297297,
+      "test_cost_eur": 3493.07,
+      "test_no_model_cost_eur": 8467.669999999998,
+      "test_saving_pct": 58.74815622243191
+    },
+    {
+      "alert_cost_eur": 10.0,
+      "fee_eur": 25.0,
+      "threshold": 0.5459670831251133,
+      "test_alerts": 61,
+      "test_recall": 0.7297297297297297,
+      "test_cost_eur": 3793.0699999999997,
+      "test_no_model_cost_eur": 9577.67,
+      "test_saving_pct": 60.396735322891686
+    },
+    {
+      "alert_cost_eur": 20.0,
+      "fee_eur": 0.0,
+      "threshold": 0.6440926770145834,
+      "test_alerts": 60,
+      "test_recall": 0.7297297297297297,
+      "test_cost_eur": 3883.07,
+      "test_no_model_cost_eur": 7727.669999999999,
+      "test_saving_pct": 49.751089267528236
+    },
+    {
+      "alert_cost_eur": 20.0,
+      "fee_eur": 10.0,
+      "threshold": 0.6440926770145834,
+      "test_alerts": 60,
+      "test_recall": 0.7297297297297297,
+      "test_cost_eur": 4083.07,
+      "test_no_model_cost_eur": 8467.669999999998,
+      "test_saving_pct": 51.78047798272724
+    },
+    {
+      "alert_cost_eur": 20.0,
+      "fee_eur": 25.0,
+      "threshold": 0.6440926770145834,
+      "test_alerts": 60,
+      "test_recall": 0.7297297297297297,
+      "test_cost_eur": 4383.07,
+      "test_no_model_cost_eur": 9577.67,
+      "test_saving_pct": 54.23657319577727
+    }
+  ],
+  "calibration_test": {
+    "brier": 0.0004216320882201689,
+    "brier_prior_only": 0.001302853037367342,
+    "brier_skill_score": 0.6763778598757728,
+    "mean_predicted": 0.0010911054806616986,
+    "observed_rate": 0.0013040566735981391,
+    "bands": [
+      {
+        "band": "[0, 0.001)",
+        "n": 56528,
+        "frauds": 14,
+        "mean_predicted": 7.347959963293294e-06,
+        "observed_rate": 0.0002476648740447212
+      },
+      {
+        "band": "[0.001, 0.01)",
+        "n": 126,
+        "frauds": 1,
+        "mean_predicted": 0.002913386463519113,
+        "observed_rate": 0.007936507936507936
+      },
+      {
+        "band": "[0.01, 0.1)",
+        "n": 25,
+        "frauds": 3,
+        "mean_predicted": 0.027824283597802025,
+        "observed_rate": 0.12
+      },
+      {
+        "band": "[0.1, 0.5)",
+        "n": 6,
+        "frauds": 2,
+        "mean_predicted": 0.3334771849641545,
+        "observed_rate": 0.3333333333333333
+      },
+      {
+        "band": "[0.5, 1)",
+        "n": 61,
+        "frauds": 54,
+        "mean_predicted": 0.9579827742736119,
+        "observed_rate": 0.8852459016393442
+      }
+    ]
+  }
+}

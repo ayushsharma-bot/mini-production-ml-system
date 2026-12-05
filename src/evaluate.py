@@ -184,6 +184,52 @@ def plot_importance(importance: dict, path, top: int = 12):
     plt.close(fig)
 
 
+def plot_model_results(y, scores, metrics, y_val, p_val, amount_val, threshold, plateau, path):
+    """Report figure: (a) test PR curves, (b) validation cost curve with the plateau threshold."""
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.2, 2.75), dpi=200)
+    for key in ["dummy_prior", "heuristic_rule", "logistic_regression", "lightgbm"]:
+        color, ls, lw = STYLE[key]
+        p, r, _ = precision_recall_curve(y, scores[key])
+        ax.plot(r, p, color=color, linestyle=ls, linewidth=lw * 0.8,
+                label=f"{LABELS[key].split(' (')[0]} ({metrics[key]['pr_auc']:.3f})")
+    m = metrics["lightgbm"]
+    ax.scatter([m["recall"]], [m["precision"]], s=26, color=ACCENT, zorder=5, edgecolor="white", linewidth=1)
+    ax.annotate(f"t = {m['threshold']:.3f}\nP {m['precision']:.2f}, R {m['recall']:.2f}",
+                (m["recall"], m["precision"]), xytext=(0.6, 0.5), textcoords="data", fontsize=7, color=INK,
+                arrowprops={"arrowstyle": "-", "color": INK_2, "linewidth": 0.7})
+    ax.set_xlabel("recall", fontsize=7.5, color=INK)
+    ax.set_ylabel("precision", fontsize=7.5, color=INK)
+    ax.set_xlim(0, 1.01)
+    ax.set_ylim(0, 1.03)
+    ax.set_title("(a) Test PR curves (PR-AUC in brackets)", loc="left", fontsize=8, color=INK)
+    _style_axes(ax)
+    ax.tick_params(labelsize=7)
+    ax.legend(frameon=False, fontsize=6.5, loc="lower left", labelcolor=INK)
+
+    thr, cost, alerts, recall, _ = cost_curve(y_val, p_val, amount_val)
+    keep = np.isfinite(thr) & (thr > 1e-4)
+    if plateau.get("plateau_low") is not None:
+        bx.axvspan(plateau["plateau_low"], plateau["plateau_high"], color=ACCENT, alpha=0.08, lw=0)
+    bx.plot(thr[keep], cost[keep], color=ACCENT, linewidth=1.6, drawstyle="steps-post")
+    bx.axhline(cost[0], color=GREY, linestyle="--", linewidth=0.8)
+    bx.text(0.02, cost[0], " no model", ha="left", va="bottom", fontsize=7, color=INK_2,
+            transform=bx.get_yaxis_transform())
+    i = int(np.searchsorted(-thr, -threshold, side="right") - 1)
+    bx.axvline(threshold, color=INK, linewidth=0.8)
+    bx.annotate(f"t = {threshold:.3f}\nEUR {cost[i]:,.0f}, {alerts[i]} alerts", (threshold, cost[i]),
+                xytext=(-10, 30), textcoords="offset points", ha="right", fontsize=7, color=INK)
+    bx.set_xscale("log")
+    bx.set_ylim(0, cost[0] * 1.1)
+    bx.set_xlabel("threshold (log scale); band = within 1% of min cost", fontsize=7.5, color=INK)
+    bx.set_ylabel("validation cost (EUR)", fontsize=7.5, color=INK)
+    bx.set_title("(b) Cost is flat across a wide band", loc="left", fontsize=8, color=INK)
+    _style_axes(bx)
+    bx.tick_params(labelsize=7)
+    fig.tight_layout(w_pad=1.5)
+    fig.savefig(path)
+    plt.close(fig)
+
+
 # --------------------------------------------------------------------------- main
 def run() -> dict:
     FIGURE_DIR.mkdir(parents=True, exist_ok=True)
@@ -232,6 +278,9 @@ def run() -> dict:
     plot_score_distribution(y, scores["lightgbm"], thresholds["lightgbm"],
                             FIGURE_DIR / "score_distribution_test.png")
     plot_importance(summary["feature_importance_gain"], FIGURE_DIR / "feature_importance.png")
+    plot_model_results(y, scores, metrics, val[TARGET].to_numpy(), p_val, val["Amount"].to_numpy(),
+                       thresholds["lightgbm"], summary["threshold_selection"],
+                       FIGURE_DIR / "model_results.png")
 
     for k in ["dummy_prior", "heuristic_rule", "logistic_regression", "lightgbm"]:
         m = metrics[k]
